@@ -253,4 +253,132 @@ footer h2{max-width:18ch}
 </div></div>
 
 <section id="work" class="band"><div class="wrap">
-<h2>
+<h2>Proof I actually design things</h2>
+<p class="lead">Pinned up with honest labels: what I was handed, who I worked with, and what’s still in the oven. Tap a note to peek.</p>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+<img src="images/collage.jpg" alt="Scrapbook collage of Disha: childhood photo, Surti khaman, coffee, and handwritten notes">
+<div>
+<h2>About me</h2>
+<div class="post"><h3>Professionally curious. Personally chaotic. ✨</h3>
+<p>I’m Disha, a UX designer with a curious mind, approximately a million questions, and a brain that refuses to have just one thought at a time.</p>
+<p>I’m fascinated by human psychology, the little things people do without realizing, and anything that makes me go “Wait, but why?” Doom-scrolling? Let’s just call it unstructured research. :)</p>
+<p>Somewhere in all this beautiful chaos, I found UX design: where curiosity meets creativity, and asking too many questions is part of the job.</p></div>
+<div class="minis"><div class="mini m1"><b>OUTSIDE THE PIXELS…</b><p>A little shy at first, then suddenly the yapper you didn’t sign up for. I collect oddly specific facts nobody asked for, and I’m surprisingly accident-prone. Almost every body part has its own injury story. 😭</p></div>
+<div class="mini m2"><b>STILL FIGURING THINGS OUT…</b><p>Learning, unlearning, questioning, creating, and occasionally overthinking the entire process.</p></div></div>
+<p class="hw">Always curious. A little chaotic. Forever evolving. 💗</p>
+</div></div></section>
+
+<section id="life" class="band"><div class="wrap mem-h">
+<div><h2>Little things that made my day</h2><p class="hw">My memory card may be full, but the memory never do</p></div>
+</div>
+<div class="strip" aria-label="Photo memories"><div class="track" id="track"></div></div></section>
+</main>
+
+<footer id="contact"><div class="wrap"><div class="ftxt">
+<h2>That’s a wrap. But hey, let’s connect</h2>
+<button class="cta" id="copy" type="button"><span id="ct">Say Hello</span> <span class="ar">→</span></button>
+<div class="links"><a href="https://www.linkedin.com/in/disha-patel-5b8774248/" target="_blank" rel="noopener">LinkedIn</a><a href="#">Behance</a><a href="#">Dribbble</a><a href="resume/Disha_Patel_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+<p class="hw sign">see you on the next scroll, Disha</p>
+</div><div class="walkway" id="duo"><div class="pair" id="pair"><div class="sb h" id="sayH" role="status"></div><div class="sb b" id="sayB" role="status"></div>
+<button type="button" id="cb" aria-label="Heart and brain arguing while they walk. Click to hear them"><span class="duoart" style="aspect-ratio:952/624"><img id="hI" src="images/heart.webp" alt="" style="left:0.00%;top:0.00%;width:43.49%"><img id="bI" src="images/brain.webp" alt="" style="left:42.02%;top:17.95%;width:57.98%"></span></button></div></div>
+</div></footer>
+
+<div id="ov"></div>
+<aside id="dr" role="dialog" aria-modal="true" aria-labelledby="dt"><button id="x" aria-label="Close">×</button><span class="tag" id="dtag">Coming soon</span><h3 id="dt"></h3><dl id="dl"></dl></aside>
+
+<script>
+const EMAIL="pateldisha3123@gmail.com"; // my email
+const $=s=>document.querySelector(s);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root=document.documentElement;
+function setTheme(t){root.dataset.theme=t;$("#theme").setAttribute("aria-label",t==="dark"?"Switch to light theme":"Switch to dark theme");
+ $("#tp").setAttribute("d",t==="dark"?"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z":"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z");
+ try{localStorage.setItem("theme",t)}catch(e){}}
+try{const s=localStorage.getItem("theme");if(s)setTheme(s)}catch(e){}
+$("#theme").onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+const slot=$("#slot"),navAv=$("#navAv"),nav=$("#nav"),SRC=slot.querySelector("img").src;
+let docked=false,busy=false;
+/* the whole polaroid lifts off with the photo (time-based, not scroll-linked) */
+const pol=document.querySelector(".pol"),slotImg=slot.querySelector("img");
+function box(el){const r=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;return{left:r.left+r.width/2-w/2,top:r.top+r.height/2-h/2,width:w,height:h}}
+const place=(r,rad,rot)=>({left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",borderRadius:rad,transform:"rotate("+rot+")"});
+function fly(down){
+ busy=true;
+ const a=down?box(slot):box(navAv),b=down?box(navAv):box(slot);
+ const f=document.createElement("div");f.className="fly";f.innerHTML='<img src="'+SRC+'" alt="">';document.body.append(f);
+ const from=place(a,down?"0px":"50%",down?"-3deg":"0deg"),to=place(b,down?"50%":"0px",down?"0deg":"-3deg");
+ Object.assign(f.style,from);
+ if(down){
+  const pb=box(pol),g=pol.cloneNode(true);g.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));g.querySelector("img").style.visibility="hidden";
+  Object.assign(g.style,{position:"fixed",left:pb.left+"px",top:pb.top+"px",width:pb.width+"px",height:pb.height+"px",margin:0,zIndex:79,pointerEvents:"none"});
+  document.body.append(g);pol.style.visibility="hidden";
+  g.animate([{transform:"rotate(-3deg) scale(1)",opacity:1},{transform:"rotate(-9deg) translateY(-26px) scale(.9)",opacity:0}],{duration:420,easing:"ease-out",fill:"forwards"}).onfinish=()=>g.remove();
+ }else{
+  navAv.classList.remove("show");slotImg.style.visibility="hidden";pol.style.visibility="visible";
+  pol.animate([{opacity:0},{opacity:1}],{duration:380,delay:220,easing:"ease-out",fill:"backwards"});
+ }
+ f.animate([from,to],{duration:640,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"}).onfinish=()=>{f.remove();if(down)navAv.classList.add("show");else slotImg.style.visibility="visible";docked=down;busy=false;sync()};
+}
+function sync(){
+ const y=scrollY,want=docked?y>24:y>90;
+ if(busy||want===docked)return;
+ if(RM){docked=want;pol.style.visibility=want?"hidden":"visible";navAv.classList.toggle("show",want);return}
+ fly(want);
+}
+/* progress */
+let tick=false;
+function prog(){tick=false;const d=root,max=d.scrollHeight-innerHeight,pc=max>0?Math.min(1,scrollY/max):0;
+ $("#fill").style.transform="scaleX("+pc+")";$("#cup").style.transform="translateX("+pc*($("#prog").clientWidth)+"px)"}
+addEventListener("scroll",()=>{sync();if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});
+addEventListener("resize",prog);prog();sync();
+/* work */
+const W=[
+{n:"CivicConnect",tag:"Coming soon",t:"Case study is in the oven.",r:"Role to be added.",s:"The screens and flows I was assigned. Details coming soon."},
+{n:"Curely",tag:"Case study",href:"curely.html",t:"Healthcare, with clarity. Read the case study →",r:"Self-initiated (4 weeks)",s:"Concept, visual system, and prototype."},
+{n:"Proposal.biz",tag:"Coming soon",t:"Assigned visuals and components, under a senior.",r:"Designer working under a senior designer.",s:"Specific visuals and components handed to me. Not ownership of the full product."},
+{n:"Next project",tag:"Coming soon",empty:true,t:"Saved for something I haven’t made yet.",r:"Open slot.",s:"Nothing here yet. Check back soon."}];
+const cards=$("#cards");let last;
+W.forEach(p=>{const b=document.createElement("button");b.className="card"+(p.empty?" empty":"");b.type="button";
+ b.innerHTML=`<span class="tag">${p.tag||"Coming soon"}</span><h3>${p.n}</h3><p>${p.t}</p>`;
+ b.onclick=()=>{if(p.href){location.href=p.href;return}
+  last=b;$("#dtag").textContent=p.tag||"Coming soon";$("#dt").textContent=p.n;
+  $("#dl").innerHTML=`<dt>My role</dt><dd>${p.r}</dd><dt>Scope</dt><dd>${p.s}</dd><dt>Full case study</dt><dd>Still in the oven. No spoilers.</dd>`;
+  document.body.classList.add("dopen");$("#x").focus()};cards.append(b)});
+function closeDr(){document.body.classList.remove("dopen");last&&last.focus()}
+$("#x").onclick=closeDr;$("#ov").onclick=closeDr;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("dopen"))closeDr()});
+/* memory strip */
+const track=$("#track");const imgs=["images/memories/01.jpg","images/memories/02.jpg","images/memories/03.jpg","images/memories/04.jpg","images/memories/05.jpg","images/memories/06.jpg","images/memories/07.jpg","images/memories/08.jpg","images/memories/09.jpg","images/memories/10.jpg"];
+function strip(){track.innerHTML="";const base=imgs.length?imgs:Array(6).fill(null);const set=[...base];while(set.length<6)set.push(...base);
+ [...set,...set].forEach(src=>{const d=document.createElement("div");d.className="m";
+  if(src){const i=new Image();i.loading="lazy";i.decoding="async";i.onerror=()=>i.replaceWith(document.createElement("i"));i.src=src;i.alt="";d.append(i)}else d.append(document.createElement("i"));track.append(d)})}
+strip();
+/* contact */
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(EMAIL)}catch(e){const t=document.createElement("textarea");t.value=EMAIL;document.body.append(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}
+ $("#ct").textContent="Copied!";setTimeout(()=>$("#ct").textContent="Say Hello",1800)};
+/* heart vs brain, walking the footer */
+const PAIRS=[["Add another cute sticker.","Check the spacing first."],["Let’s change the whole color palette at 2 AM.","We already finalized the tokens."],["Just one tiny micro-interaction?","You said that 14 layers ago."],["This font feels so me.","Please check legibility on mobile."]];
+const NUDGE=[["h","hey human, notice us! 💗"],["b","psst… we argue a lot 🧠"],["h","click us, pleeease! 💗"],["b","we have opinions 🧠"]];
+const way=$("#duo"),pair=$("#pair"),sayH=$("#sayH"),sayB=$("#sayB");
+let pi=0,ni=0,clicked=false,nT,dT=[];
+function trav(){const t=Math.max(0,way.clientWidth-pair.offsetWidth-68);way.style.setProperty("--travel",t+"px");pair.style.animationDuration=Math.max(8,t/34)+"s"}
+trav();addEventListener("resize",trav);
+function bub(el,html,line){el.className="sb "+(el===sayH?"h":"b")+(line?" line":"");el.innerHTML=html+'<span class="fl"></span><span class="ht"></span>';void el.offsetWidth;el.classList.add("show")}
+function hide(el){el.classList.remove("show")}
+/* heart and brain take turns inviting a click, until the first click */
+function nudge(){if(clicked)return;const n=NUDGE[ni++%NUDGE.length],el=n[0]==="h"?sayH:sayB;hide(el===sayH?sayB:sayH);bub(el,n[1],false);nT=setTimeout(nudge,2800)}
+nudge();
+new IntersectionObserver(e=>way.classList.toggle("live",e[0].isIntersecting),{threshold:.1}).observe(way);
+/* click: heart speaks from its bubble, then brain answers from its own */
+$("#cb").onclick=()=>{
+ clicked=true;clearTimeout(nT);dT.forEach(clearTimeout);dT=[];hide(sayH);hide(sayB);way.classList.remove("ph","pb");void way.offsetWidth;
+ const p=PAIRS[pi++%PAIRS.length];way.classList.add("stop","ph");bub(sayH,"<i>💗 HEART</i>"+p[0],true);
+ dT.push(setTimeout(()=>{hide(sayH);way.classList.remove("ph");way.classList.add("pb");bub(sayB,"<i>🧠 BRAIN</i>"+p[1],true)},2400));
+ dT.push(setTimeout(()=>{hide(sayB);way.classList.remove("stop","pb")},5800))};
+</script>
+<script src="curely-link.js" defer></script>
+</body>
+</html>
