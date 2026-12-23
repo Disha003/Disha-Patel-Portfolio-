@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Curely · Product case study · Disha</title>
+<meta name="description" content="Curely: a calm AI-assisted health companion for iOS that connects skin, cycle and symptom records. UI/UX case study by Disha Patel.">
+<meta name="theme-color" content="#0D0D0F">
+<meta property="og:title" content="Curely · Product case study">
+<meta property="og:description" content="Healthcare, with clarity. A UI/UX case study by Disha.">
+<meta property="og:image" content="images/curely/og-curely.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500&family=La+Belle+Aurore&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0D0F;--surf:#16161A;--line:#26262C;--tx:#F5F5F7;--mut:#9A9AA3;--ac:#E89595;--acink:#0D0D0F;--grid:#1b1b20;--paper:#F5F1EA;--ink:#2a2622;color-scheme:dark;
+--hd:'Plus Jakarta Sans',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif;--hw:'La Belle Aurore',cursive;--mo:'JetBrains Mono',ui-monospace,monospace;--nav:60px}
+:root[data-theme="light"]{--bg:#FAF9F6;--surf:#FFFFFF;--line:#E6E4DF;--tx:#16161A;--mut:#5C5C66;--ac:#C96565;--acink:#FFFFFF;--grid:#EEECE6;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + env(safe-area-inset-top,0px) + 12px)}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--tx);font:400 16px/1.65 var(--bd);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--hd);letter-spacing:-.025em;line-height:1.08}
+nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1.5px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{height:var(--nav);display:flex;align-items:center;gap:18px}
+nav .back{font:700 15px var(--hd);text-decoration:none;margin-right:auto;transition:color .2s ease-out}
+nav .back:hover{color:var(--ac)}
+nav a.l{font:500 14px var(--hd);color:var(--mut);text-decoration:none;padding:6px 2px;transition:color .2s ease-out}nav a.l:hover{color:var(--ac)}
+#theme{background:var(--surf);border:1.5px solid var(--line);color:var(--tx);width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .2s ease-out}
+#theme:hover{border-color:var(--ac)}
+#prog{position:sticky;top:calc(var(--nav) + env(safe-area-inset-top,0px));height:4px;z-index:49;background:var(--line)}
+#fill{height:100%;width:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
+.eyebrow{font:500 12px var(--mo);letter-spacing:.06em;color:var(--ac);text-transform:uppercase}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr minmax(0,500px);gap:56px;align-items:center;padding:64px 24px 88px}
+.hero h1{font-size:clamp(64px,11vw,128px);font-weight:800;margin:14px 0 6px}
+.hero .tag{font:800 clamp(22px,3vw,32px)/1.2 var(--hd);color:var(--ac)}
+.hero .sub{color:var(--mut);font-size:18px;max-width:40ch;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font:500 12px var(--mo);border:1.5px solid var(--tx);border-radius:99px;padding:5px 12px;background:var(--surf)}
+figure{background:#FAF9F5;padding:12px;border:2.5px solid #241518;border-radius:4px;box-shadow:8px 8px 0 var(--ac);position:relative;max-width:560px}
+figure img{width:100%;height:auto;display:block}
+figure::before{content:"";position:absolute;top:-13px;left:34px;width:84px;height:24px;background:color-mix(in srgb,var(--ac) 70%,transparent);transform:rotate(-3deg)}
+.hero figure{transform:rotate(1.2deg)}
+/* sections */
+section{border-top:2px dashed var(--line);padding:84px 0;position:relative}
+section::before{content:"✂";position:absolute;top:-14px;left:24px;background:var(--bg);padding:0 8px;color:var(--mut);font-size:18px}
+h2{font-size:clamp(30px,4.6vw,52px);font-weight:800;margin-top:10px}
+.cs-grid{display:grid;grid-template-columns:1fr minmax(0,520px);gap:56px;align-items:center}
+.cs-grid.wide{grid-template-columns:1fr;gap:40px}.cs-grid.wide figure{max-width:760px}
+.cs-text h3{font:700 clamp(20px,2.6vw,28px)/1.2 var(--hd);color:var(--ac);margin-top:26px}
+.cs-text p:not(.eyebrow){color:var(--mut);font-size:17px;max-width:46ch;margin-top:12px}
+.cs-grid.wide .cs-text p:not(.eyebrow){max-width:60ch}
+/* snapshot */
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:36px}
+.meta div{background:var(--paper);color:var(--ink);padding:16px 18px 18px;border:2px solid #241518;box-shadow:4px 4px 0 var(--line)}
+.meta b{display:block;font:500 11px var(--mo);letter-spacing:.06em;color:#a24f4f;margin-bottom:6px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.note{background:var(--paper);color:var(--ink);padding:26px 24px;box-shadow:6px 6px 0 var(--ac);position:relative;border-radius:2px}
+.note::before{content:"";position:absolute;top:-12px;left:28px;width:78px;height:23px;background:color-mix(in srgb,var(--ac) 70%,transparent);transform:rotate(-3deg)}
+.note.goal{background:#FFD6DE}.note:nth-child(1){transform:rotate(-.8deg)}.note:nth-child(2){transform:rotate(.8deg)}
+.note h3{font:800 24px var(--hd);margin-bottom:10px}.note p{color:#4b453d;font-size:16px}
+/* footer */
+footer{border-top:2px dashed var(--line);padding:80px 0 70px}
+footer h2{max-width:16ch}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:8px;border:1.5px solid var(--tx);background:var(--surf);color:var(--tx);font:700 14px var(--hd);text-decoration:none;box-shadow:4px 4px 0 var(--tx);transition:transform .2s ease-out,box-shadow .2s ease-out,background .2s ease-out}
+.cta:hover{background:var(--ac);color:var(--acink)}.cta:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tx)}
+.copy{font:500 12px var(--mo);color:var(--mut);margin-top:46px}
+@media(max-width:860px){.hero,.cs-grid{grid-template-columns:1fr}.hero{padding-top:40px}.pg{grid-template-columns:1fr}nav a.l{display:none}figure,.hero figure{max-width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+/* phone stage */
+figure.stage{padding:30px 18px 20px;max-width:560px}
+.cs-grid.wide figure.stage{max-width:820px}
+.phones{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.ph{flex:0 1 200px;min-width:0;text-align:center}
+.ph img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 12px rgba(36,21,24,.22))}
+.ph:nth-child(even){margin-top:24px}
+.ph span{display:block;font:500 10.5px var(--mo);color:#6b645b;margin-top:12px;letter-spacing:.05em;text-transform:uppercase}
+.hero figure.stage{transform:rotate(1.2deg);max-width:520px}
+@media(max-width:560px){.phones{gap:8px}.ph:nth-child(even){margin-top:14px}.ph span{font-size:9px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="back" href="index.html">← Disha</a><a class="l" href="index.html#work">All work</a><a class="l" href="index.html#contact">Contact</a>
+<button id="theme" aria-label="Switch to light theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path id="tp" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></nav>
+<div id="prog" aria-hidden="true"><div id="fill"></div></div>
+<main>
+<header class="wrap hero"><div><p class="eyebrow">Curely / Product case study</p><h1>Curely</h1><p class="tag">Healthcare, with clarity.</p>
+<p class="sub">A calm companion that helps you understand a health concern and decide what to do next.</p>
+<div class="chips"><span class="chip">UI/UX design</span><span class="chip">iOS app</span><span class="chip">Figma</span><span class="chip">4 weeks</span></div></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/b1-home.webp" width="375" height="852" alt="Curely Home screen" loading="lazy" decoding="async"><span>Home</span></div><div class="ph"><img src="images/curely/screens/b4-camera.webp" width="375" height="852" alt="Curely Camera screen" loading="lazy" decoding="async"><span>Camera</span></div><div class="ph"><img src="images/curely/screens/c7-summary.webp" width="375" height="852" alt="Curely Summary screen" loading="lazy" decoding="async"><span>Summary</span></div></div></figure></header>
+<section id="s02"><div class="wrap"><p class="eyebrow">02 / PROJECT OVERVIEW</p><h2>Project snapshot &amp; problem</h2>
+<div class="meta"><div><b>ROLE</b>UI/UX Designer: concept, visual system, prototype</div><div><b>PLATFORM</b>iOS mobile app</div><div><b>TOOLS</b>Figma</div><div><b>TIMELINE</b>4 weeks, self-initiated</div></div>
+<div class="pg"><div class="note"><h3>The Problem</h3><p>Health tracking is scattered. A skin photo sits in the camera roll, cycle dates in one app, and symptoms in a search history. None of it says what to do next.</p></div>
+<div class="note goal"><h3>The Goal</h3><p>One calm, honest health story. Curely connects skin, cycle, and symptom records, and is clear that AI assists but does not diagnose.</p></div></div></div></section>
+<section class="cs" id="s03"><div class="wrap cs-grid">
+<div class="cs-text"><p class="eyebrow">03 / CURELY CASE STUDY</p><h2>Design goals</h2><h3>Clarity before complexity</h3><p>Connect the dots without overwhelming the user. Make next steps understandable, preserve control, and communicate uncertainty.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/b1-home.webp" width="375" height="852" alt="Curely Home screen" loading="lazy" decoding="async"><span>Home</span></div><div class="ph"><img src="images/curely/screens/c7-summary.webp" width="375" height="852" alt="Curely Summary screen" loading="lazy" decoding="async"><span>Summary</span></div></div></figure>
+</div></section>
+<section class="cs" id="s04"><div class="wrap cs-grid">
+<div class="cs-text"><p class="eyebrow">04 / CURELY CASE STUDY</p><h2>User needs &amp; pain points</h2><h3>The worried explorer</h3><p>When a concern appears, people want to understand what is happening before deciding what to do. Scattered records and unclear urgency add friction.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/b3-body-area.webp" width="375" height="852" alt="Curely Body area screen" loading="lazy" decoding="async"><span>Body area</span></div><div class="ph"><img src="images/curely/screens/c5-symptoms.webp" width="375" height="852" alt="Curely Symptoms screen" loading="lazy" decoding="async"><span>Symptoms</span></div></div></figure>
+</div></section>
+<section class="cs" id="s05"><div class="wrap cs-grid wide">
+<div class="cs-text"><p class="eyebrow">05 / CURELY CASE STUDY</p><h2>Journey &amp; information architecture</h2><h3>From concern to next step</h3><p>Onboard → Home → Choose a module → Review guidance → Save or share a summary</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/a1-welcome.webp" width="375" height="852" alt="Curely Welcome screen" loading="lazy" decoding="async"><span>Welcome</span></div><div class="ph"><img src="images/curely/screens/b1-home.webp" width="375" height="852" alt="Curely Home screen" loading="lazy" decoding="async"><span>Home</span></div><div class="ph"><img src="images/curely/screens/c7-summary.webp" width="375" height="852" alt="Curely Summary screen" loading="lazy" decoding="async"><span>Summary</span></div><div class="ph"><img src="images/curely/screens/d1-doctor-summary.webp" width="375" height="852" alt="Curely Doctor summary screen" loading="lazy" decoding="async"><span>Doctor summary</span></div></div></figure>
+</div></section>
+<section class="cs" id="s06"><div class="wrap cs-grid">
+<div class="cs-text"><p class="eyebrow">06 / CURELY CASE STUDY</p><h2>Visual design system</h2><h3>A calm, clinical identity</h3><p>Warm off-white surfaces, deep forest green, Inter typography and restrained borders. Muted crimson distinguishes FemCare and Checker &amp; Triage.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/b1-home.webp" width="375" height="852" alt="Curely Home screen" loading="lazy" decoding="async"><span>Home</span></div><div class="ph"><img src="images/curely/screens/c1-femcare.webp" width="375" height="852" alt="Curely FemCare screen" loading="lazy" decoding="async"><span>FemCare</span></div></div></figure>
+</div></section>
+<section class="cs" id="s07"><div class="wrap cs-grid">
+<div class="cs-text"><p class="eyebrow">07 / CURELY CASE STUDY</p><h2>Onboarding &amp; privacy</h2><h3>Trust starts with consent</h3><p>Select health interests, add profile details and choose permissions separately. AI analysis is optional.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/a2-interests.webp" width="375" height="852" alt="Curely Interests screen" loading="lazy" decoding="async"><span>Interests</span></div><div class="ph"><img src="images/curely/screens/a3-profile.webp" width="375" height="852" alt="Curely Profile screen" loading="lazy" decoding="async"><span>Profile</span></div><div class="ph"><img src="images/curely/screens/a4-privacy.webp" width="375" height="852" alt="Curely Privacy screen" loading="lazy" decoding="async"><span>Privacy</span></div></div></figure>
+</div></section>
+<section class="cs" id="s08"><div class="wrap cs-grid">
+<div class="cs-text"><p class="eyebrow">08 / CURELY CASE STUDY</p><h2>Home dashboard</h2><h3>One starting point</h3><p>Quick modules and a health story bring skin, cycle and symptom records into one place.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/b1-home.webp" width="375" height="852" alt="Curely Home screen" loading="lazy" decoding="async"><span>Home</span></div><div class="ph"><img src="images/curely/screens/b2-dermascan-intro.webp" width="375" height="852" alt="Curely DermaScan intro screen" loading="lazy" decoding="async"><span>DermaScan intro</span></div></div></figure>
+</div></section>
+<section class="cs" id="s09"><div class="wrap cs-grid wide">
+<div class="cs-text"><p class="eyebrow">09 / CURELY CASE STUDY</p><h2>DermaScan</h2><h3>A guided skin check</h3><p>Choose a body area, capture a photo and check image quality before reviewing observations. Guidance is not a diagnosis.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/b3-body-area.webp" width="375" height="852" alt="Curely Body area screen" loading="lazy" decoding="async"><span>Body area</span></div><div class="ph"><img src="images/curely/screens/b4-camera.webp" width="375" height="852" alt="Curely Camera screen" loading="lazy" decoding="async"><span>Camera</span></div><div class="ph"><img src="images/curely/screens/b5-quality-check.webp" width="375" height="852" alt="Curely Quality check screen" loading="lazy" decoding="async"><span>Quality check</span></div><div class="ph"><img src="images/curely/screens/c0-skin-results.webp" width="375" height="852" alt="Curely Skin results screen" loading="lazy" decoding="async"><span>Skin results</span></div></div></figure>
+</div></section>
+<section class="cs" id="s10"><div class="wrap cs-grid">
+<div class="cs-text"><p class="eyebrow">10 / CURELY CASE STUDY</p><h2>FemCare</h2><h3>Cycle tracking with context</h3><p>Daily check-ins and cycle insights help users notice patterns over time.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/c1-femcare.webp" width="375" height="852" alt="Curely FemCare screen" loading="lazy" decoding="async"><span>FemCare</span></div><div class="ph"><img src="images/curely/screens/c2-daily-check-in.webp" width="375" height="852" alt="Curely Daily check-in screen" loading="lazy" decoding="async"><span>Daily check-in</span></div><div class="ph"><img src="images/curely/screens/c3-insights.webp" width="375" height="852" alt="Curely Insights screen" loading="lazy" decoding="async"><span>Insights</span></div></div></figure>
+</div></section>
+<section class="cs" id="s11"><div class="wrap cs-grid wide">
+<div class="cs-text"><p class="eyebrow">11 / CURELY CASE STUDY</p><h2>Checker &amp; Triage</h2><h3>Clearer next steps</h3><p>A guided symptom flow asks focused questions and presents an assessment summary with appropriate urgency guidance.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/c4-checker-intro.webp" width="375" height="852" alt="Curely Checker intro screen" loading="lazy" decoding="async"><span>Checker intro</span></div><div class="ph"><img src="images/curely/screens/c5-symptoms.webp" width="375" height="852" alt="Curely Symptoms screen" loading="lazy" decoding="async"><span>Symptoms</span></div><div class="ph"><img src="images/curely/screens/c6-questions.webp" width="375" height="852" alt="Curely Questions screen" loading="lazy" decoding="async"><span>Questions</span></div><div class="ph"><img src="images/curely/screens/c7-summary.webp" width="375" height="852" alt="Curely Summary screen" loading="lazy" decoding="async"><span>Summary</span></div></div></figure>
+</div></section>
+<section class="cs" id="s12"><div class="wrap cs-grid">
+<div class="cs-text"><p class="eyebrow">12 / CURELY CASE STUDY</p><h2>Final solution &amp; learnings</h2><h3>A health story users can take forward</h3><p>Doctor-ready summaries, privacy controls and explicit AI limits support informed decisions. Next: validate comprehension and trust with usability testing.</p></div>
+<figure class="stage"><div class="phones"><div class="ph"><img src="images/curely/screens/d1-doctor-summary.webp" width="375" height="852" alt="Curely Doctor summary screen" loading="lazy" decoding="async"><span>Doctor summary</span></div><div class="ph"><img src="images/curely/screens/d3-privacy.webp" width="375" height="852" alt="Curely Privacy controls screen" loading="lazy" decoding="async"><span>Privacy controls</span></div><div class="ph"><img src="images/curely/screens/d5-safety-and-empty.webp" width="375" height="852" alt="Curely AI limits &amp; safety screen" loading="lazy" decoding="async"><span>AI limits &amp; safety</span></div></div></figure>
+</div></section>
+</main>
+<footer><div class="wrap"><p class="eyebrow">That’s the case study</p><h2>Like what you see? Let’s connect.</h2>
+<div class="btns"><a class="cta" href="index.html#contact">Say Hello →</a><a class="cta" href="index.html#work">← Back to all work</a></div>
+<p class="copy">© 2026 Disha Patel · Curely</p></div></footer>
+<script>
+const root=document.documentElement,$=s=>document.querySelector(s);
+function setTheme(t){root.dataset.theme=t;$("#theme").setAttribute("aria-label",t==="dark"?"Switch to light theme":"Switch to dark theme");
+ $("#tp").setAttribute("d",t==="dark"?"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z":"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z");
+ try{localStorage.setItem("theme",t)}catch(e){}}
+try{const s=localStorage.getItem("theme");if(s)setTheme(s)}catch(e){}
+$("#theme").onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+let tick=false;function prog(){tick=false;const m=root.scrollHeight-innerHeight;$("#fill").style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});addEventListener("resize",prog);prog();
+</script>
+</body>
+</html>
